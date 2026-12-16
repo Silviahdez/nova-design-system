@@ -3,21 +3,21 @@ id: button
 name: Button
 version: 0.1.0
 format: 2
-lifecycle: backlog
+lifecycle: active
 tier: core
 composition: basic
 category: actions
 status:
   requirements: in_progress
-  design_specs: not_started
+  design_specs: in_progress
   implementation: not_started
   docs_guidance: in_progress
-figma:
+figma: https://www.figma.com/design/HF9yW23Q2Bhqjk41Broe4t?node-id=2012-1183
 docs_site:
 related_crds:
   dependency: []
   precedent: []
-last_updated: 2026-12-15
+last_updated: 2026-12-16
 ---
 
 # CRD: Button
@@ -78,12 +78,12 @@ Button lets people make something happen: save, send, delete. It shows how impor
 * B4: The container stays the same size when loading starts and ends.
 * B5: Pressing a Button that is loading does nothing.
 * B6: Pressing a disabled Button does nothing.
-* B7: An icon-only Button shows its accessible name in a tooltip on hover and on keyboard focus.
-* [open] B8: Under reduced motion, the spinner stops rotating and fades in and out instead.
+* B7: Under reduced motion, the spinner stops rotating and fades in and out instead.
 
 ## Content
 
-* [open] C1: The loading announcement reads "Loading".
+* C1: The loading announcement reads "Loading" by default.
+* C2: The consumer can replace the loading announcement with its own text.
 
 ## Accessibility
 
@@ -111,14 +111,13 @@ Button lets people make something happen: save, send, delete. It shows how impor
 * **Disabling the Button while loading**: in a browser, it can lose keyboard focus partway through the task.
 * **Pressing again to cancel**: surprising on a short action such as saving.
 * **A look per platform**: up to three designs to draw and maintain.
+* **Button showing its own tooltip**: it would depend on another component and stop being basic. The screen adds the tooltip.
 * **An inverse version, for now**: no banner or toast needs it yet. Revisit when one does.
 
 ## Open questions
 
 | Question | Owner | By | Status |
 |---|---|---|---|
-| Does Button render the tooltip in B7 itself, or does the screen add it? Rendering it makes Button `composite`. Tooltip doesn't exist yet | Designer | Before icon-only is designed | Open |
-| Which new colour tokens does Button need, and in which tier? A `button` set in the Component tier is the house default | Designer | Before variants are drawn in Figma | Open |
 
 ## Notes
 
@@ -130,6 +129,16 @@ Button lets people make something happen: save, send, delete. It shows how impor
 
 | Property | Type | Default | Options | Description |
 |---|---|---|---|---|
+| variant | Variant | primary | primary, secondary, tertiary, danger | |
+| size | Variant | medium | medium, small, large | |
+| state | Variant | default | default, hover, pressed, focus, disabled, loading | |
+| icon only | Variant | false | false, true | When true, only Icon applies. The accessible name has no Figma property (F7) |
+| Label | Text | Button label | | |
+| Show icon before | Boolean | false | | Never on together with Show icon after (F4). Figma can't prevent it |
+| Icon before | Instance swap | Placeholder | Icon library | |
+| Show icon after | Boolean | false | | See Show icon before |
+| Icon after | Instance swap | Placeholder | Icon library | |
+| Icon | Instance swap | Placeholder | Icon library | Icon-only Buttons |
 
 ## Design decisions
 
@@ -139,6 +148,11 @@ Button lets people make something happen: save, send, delete. It shows how impor
 * 2026-12-15: **Labels wrap** (B1): nothing is lost in translation or at larger text sizes.
 * 2026-12-15: **The container keeps its size while loading** (B4): nothing around it moves.
 * 2026-12-15: **Disabled Buttons stay focusable** (A4): people can find the Button and learn why it's unavailable.
+* 2026-12-15: **Button has its own token set in the Component tier**: it has too many states for Semantic, and it uses colour differently from controls.
+* 2026-12-15: **Primary uses the accent colour**: it matches the checked controls and stays distinct from links and the focus ring.
+* 2026-12-15: **Secondary has a neutral outline and accent label**: it reads as a button, but stays quieter than primary.
+* 2026-12-15: **The spinner fades under reduced motion** (B7): a still spinner can look like the app has stopped.
+* 2026-12-15: **The loading announcement can be replaced** (C2): "Uploading" tells people more than "Loading" on a long action.
 
 ---
 
@@ -178,6 +192,8 @@ Button lets people make something happen: save, send, delete. It shows how impor
 
 ## Gotchas
 
+* The plus sign is a placeholder. Swap it whenever an icon is on, or the Button ships with an icon that means "add".
+* Button doesn't show a tooltip. Wrap an icon-only Button in one that shows the same words as its accessible name, or people who can see the icon may not know what it does.
 * Figma can't enforce an icon-only Button's accessible name. Write it in the handoff, or screen reader users won't know what the Button does (F7).
 
 ---

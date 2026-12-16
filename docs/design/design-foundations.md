@@ -46,8 +46,12 @@ with it.
 
 ## Component tokens
 
-The Component collection holds one set so far: `control/base/{checked|unchecked}/…`, 16 tokens that
-came with the starter file's example Checkbox. Naming and when to add one: `token_conventions`
+The Component collection holds two sets so far:
+
+- `control/base/{checked|unchecked}/…`: 16 tokens that came with the starter file's example Checkbox.
+- `button/base/{primary|secondary|tertiary|danger}/…`: 35 tokens for Button.
+
+Naming and when to add one: `token_conventions`
 § Component names and § Adding a token.
 
 **Components bind `background/structure/*`, never `background/surface/*`.** Surface is the page
