@@ -46,7 +46,8 @@ with it.
 
 ## Component tokens
 
-The Component collection starts empty. Naming and when to add one: `token_conventions`
+The Component collection holds one set so far: `control/base/{checked|unchecked}/…`, 16 tokens that
+came with the starter file's example Checkbox. Naming and when to add one: `token_conventions`
 § Component names and § Adding a token.
 
 **Components bind `background/structure/*`, never `background/surface/*`.** Surface is the page
@@ -125,6 +126,14 @@ Each rule, and the question it raises for every new component.
   that stops partway round the curve.
 - **Icon and label rows centre on the cross axis.**
 - **Interactive targets are at least 24×24** (`docs/design/accessibility.md`).
+
+## About the designer
+
+- **Role**: product designer with some design system experience. Explain token and CRD terms; skip
+  the basics.
+- **Platforms**: web, iOS and Android.
+- **First component**: Button.
+- **Challenge style**: direct, with reasons. Say plainly when you disagree and why, in a line or two.
 
 ---
 
